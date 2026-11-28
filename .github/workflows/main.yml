@@ -18,6 +18,7 @@ jobs:
         run: |
           unzip -o "*.zip" -d build_src
           cd build_src/MT5_NEON_PRO_APK
+          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > gradle.properties
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
