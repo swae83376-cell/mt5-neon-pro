@@ -1,0 +1,25 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+      - name: Unzip & Build APK
+        run: |
+          unzip -o "*.zip" -d build_src
+          cd build_src/MT5_NEON_PRO_APK
+          gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MT5_NEON_PRO_APK
+          path: build_src/MT5_NEON_PRO_APK/app/build/outputs/apk/debug/app-debug.apk
